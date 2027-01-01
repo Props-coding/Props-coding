@@ -3,6 +3,7 @@ Generator for Props-coding's GitHub Profile README — Hand-Drawn Ink & 3-Frame 
 Run `python generate.py` to regenerate README.md, header.svg, tiles/*.svg, stack.svg, stack-narrow.svg, and preview.html.
 """
 
+import base64
 import math
 import random
 from pathlib import Path
@@ -62,30 +63,30 @@ PROJECTS = [
     {
         "slug": "localworkshop",
         "title": "LocalWorkshop",
-        "repo": f"https://github.com/{GITHUB_USER}",
-        "meta": "WINDOWS · PYTHON · FASTAPI · STEAMCMD",
+        "repo": f"https://github.com/{GITHUB_USER}/LocalWorkshop",
+        "meta": "WINDOWS · MACOS · LINUX · RUST · TAURI",
         "desc": [
-            "Standalone local Steam Workshop and mod manager",
-            "with symlink deployment and GMA extraction.",
+            "A Steam Workshop manager for games outside the",
+            "Steam client, with 1-click subscribe & deploy.",
         ],
-        "badge": "v1.0.0",
+        "badge": "v2.0.0",
         "scene": "workshop",
         "seed": 44,
     },
 ]
 
 STACK_ROW_1 = [
+    ("RUST", "rust"),
+    ("TAURI", "tauri"),
     ("PYTHON", "python"),
     ("JAVASCRIPT", "js"),
     ("HTML / CSS", "html"),
-    ("FASTAPI", "fastapi"),
-    ("JAVA", "java"),
 ]
 STACK_ROW_2 = [
+    ("JAVA", "java"),
     ("C#", "csharp"),
     ("PLAYWRIGHT", "playwright"),
     ("STEAMCMD", "steam"),
-    ("SQLITE", "sqlite"),
     ("GITHUB ACTIONS", "actions"),
 ]
 
@@ -535,6 +536,8 @@ def tech_icon(kind: str, x: float, y: float) -> str:
         "python": f'<path d="M8 1C4.5 1 4.8 2.5 4.8 2.5V4.4H8.2V5H3.5C3.5 5 1 4.7 1 8.1C1 11.5 3.1 11.3 3.1 11.3H4.4V9.6C4.4 9.6 4.3 7.5 6.5 7.5H9.8C9.8 7.5 11.6 7.5 11.6 5.7V2.7C11.6 2.7 11.9 1 8 1ZM6.2 2.1A.7.7 0 1 1 6.2 3.5A.7.7 0 1 1 6.2 2.1Z" fill="{c}" fill-opacity="{op}"/><path d="M8 15C11.5 15 11.2 13.5 11.2 13.5V11.6H7.8V11H12.5C12.5 11 15 11.3 15 7.9C15 4.5 12.9 4.7 12.9 4.7H11.6V6.4C11.6 6.4 11.7 8.5 9.5 8.5H6.2C6.2 8.5 4.4 8.5 4.4 10.3V13.3C4.4 13.3 4.1 15 8 15ZM9.8 13.9A.7.7 0 1 1 9.8 12.5A.7.7 0 1 1 9.8 13.9Z" fill="{c}" fill-opacity=".55"/>',
         "js": f'<rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="1.3"/><text x="8" y="11.5" text-anchor="middle" fill="{c}" fill-opacity="{op}" font-family="{FONT_MONO}" font-size="7.5" font-weight="700">JS</text>',
         "html": f'<path d="M2.2 2L3.3 13L8 14.5L12.7 13L13.8 2H2.2ZM11.5 5.6H6.1L6.3 7.5H11.3L10.8 11.6L8 12.4L5.2 11.6L5 9.5H6.5L6.6 10.5L8 10.9L9.4 10.5L9.6 8.9H4.9L4.4 4.1H11.6L11.5 5.6Z" fill="{c}" fill-opacity="{op}"/>',
+        "rust": f'<circle cx="8" cy="8" r="5.6" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="1.3" stroke-dasharray="2.1 1.4"/><circle cx="8" cy="8" r="2.6" fill="none" stroke="{AMBER}" stroke-opacity=".88" stroke-width="1.2"/><circle cx="8" cy="8" r="0.9" fill="{c}" fill-opacity="{op}"/>',
+        "tauri": f'<circle cx="5.2" cy="10.6" r="2.1" fill="{c}" fill-opacity="{op}"/><circle cx="10.8" cy="5.4" r="2.1" fill="{AMBER}"/><path d="M5.2 6.8A4.2 4.2 0 0 1 9.5 3.1M10.8 9.2A4.2 4.2 0 0 1 6.5 12.9" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="1.25" stroke-linecap="round"/>',
         "fastapi": f'<circle cx="8" cy="8" r="6.5" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="1.3"/><path d="M8.8 3.6L5.2 8.6H8L7.2 12.4L10.8 7.4H8L8.8 3.6Z" fill="{AMBER}"/>',
         "java": f'<path d="M4.5 11.8C4.5 11.8 3.5 12.4 5.2 12.7C7.2 13 8.8 13 11.2 12.5C11.2 12.5 11.9 12.9 12.7 13.2C7.4 15.2 1.2 13.1 4.5 11.8Z" fill="{c}" fill-opacity="{op}"/><path d="M8.6 2C9.8 3.8 6.8 5.2 7.8 7.1C8.3 8 9.2 8.5 9.2 8.5C7.6 7.5 6.4 6.2 7.1 4.8C7.7 3.6 8.6 2 8.6 2ZM10.8 4.4C11.4 5.6 9.6 6.7 10.1 8.1C9.1 7.2 8.9 6.2 9.6 5.4C10.1 4.9 10.8 4.4 10.8 4.4Z" fill="{c}" fill-opacity="{op}"/><path d="M4 9.6H11.4C12.8 9.6 13.2 11.2 11.6 11.5" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="1.2" stroke-linecap="round"/>',
         "csharp": f'<path d="M8 1.4L13.7 4.7V11.3L8 14.6L2.3 11.3V4.7L8 1.4Z" fill="none" stroke="{c}" stroke-opacity="{op}" stroke-width="1.3"/><text x="8" y="10.8" text-anchor="middle" fill="{c}" fill-opacity="{op}" font-family="{FONT_MONO}" font-size="7" font-weight="700">C#</text>',
@@ -689,12 +692,21 @@ def build_readme() -> str:
 
 
 def main():
-    (OUT_DIR / "header.svg").write_text(build_header(), encoding="utf-8")
+    header_svg = build_header()
+    (OUT_DIR / "header.svg").write_text(header_svg, encoding="utf-8")
+    tile_svgs = {}
     for p in PROJECTS:
-        (TILES_DIR / f"{p['slug']}.svg").write_text(build_tile(p), encoding="utf-8")
-    (OUT_DIR / "stack.svg").write_text(build_stack(wide=True), encoding="utf-8")
+        svg = build_tile(p)
+        tile_svgs[p["slug"]] = svg
+        (TILES_DIR / f"{p['slug']}.svg").write_text(svg, encoding="utf-8")
+    stack_svg = build_stack(wide=True)
+    (OUT_DIR / "stack.svg").write_text(stack_svg, encoding="utf-8")
     (OUT_DIR / "stack-narrow.svg").write_text(build_stack(wide=False), encoding="utf-8")
     (OUT_DIR / "README.md").write_text(build_readme(), encoding="utf-8")
+
+    def to_data_uri(svg_text: str) -> str:
+        b64 = base64.b64encode(svg_text.encode("utf-8")).decode("ascii")
+        return f"data:image/svg+xml;base64,{b64}"
 
     preview_html = f"""<!doctype html>
 <html>
@@ -732,11 +744,11 @@ def main():
 </head>
 <body>
   <div class="gh-card">
-    <img src="header.svg" style="margin-bottom:10px;">
+    <img src="{to_data_uri(header_svg)}" style="margin-bottom:10px;">
     <div class="tile-row">
-      {"".join(f'<img src="tiles/{p["slug"]}.svg">' for p in PROJECTS)}
+      {"".join(f'<img src="{to_data_uri(tile_svgs[p["slug"]])}">' for p in PROJECTS)}
     </div>
-    <img src="stack.svg" style="margin-top:10px;">
+    <img src="{to_data_uri(stack_svg)}" style="margin-top:10px;">
   </div>
 </body>
 </html>
